@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <application android:theme="@android:style/Theme.Black.NoTitleBar" android:label="Old Rack Plus" android:enableOnBackInvokedCallback="false" android:allowBackup="false" android:usesCleartextTraffic="false">
+  <service android:name="com.oldrack.DownloadService" android:exported="false" android:foregroundServiceType="dataSync"/>
+  <provider android:name="com.oldrack.ComicProvider" android:authorities="com.oldrack.plus.files" android:exported="false" android:grantUriPermissions="true"/>
+  <activity android:name="com.oldrack.Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
+   <intent-filter>
+    <action android:name="android.intent.action.MAIN"/>
+    <category android:name="android.intent.category.LAUNCHER"/>
+   </intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <data android:mimeType="*/*"/>
+   </intent-filter>
+  </activity>
+ </application>
+</manifest>

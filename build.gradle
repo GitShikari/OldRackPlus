@@ -1,0 +1,27 @@
+plugins {
+    id 'com.android.application' version '9.2.1'
+}
+
+android {
+    namespace 'com.oldrack'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.oldrack.plus'
+        minSdk 26
+        targetSdk 36
+        versionCode 5
+        versionName '1.4'
+    }
+
+    sourceSets {
+        test.java.srcDir 'tests'
+    }
+}
+
+dependencies {
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.tukaani:xz:1.9'
+    implementation 'com.github.junrar:junrar:7.6.0'
+    testImplementation 'junit:junit:4.13.2'
+}
